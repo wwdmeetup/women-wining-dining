@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Wining and Dining</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --wine-deep: #6B1B3D;
+            --wine-rich: #8B2E52;
+            --wine-light: #B85C7A;
+            --gold: #D4AF37;
+            --cream: #FFF8F0;
+            --sage: #9CAF88;
+            --charcoal: #2A2A2A;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--wine-deep) 0%, #3D1625 100%);
+            color: var(--cream);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(156, 175, 136, 0.08) 0%, transparent 50%),
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grain" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="%23000"/><g fill="%23fff" opacity="0.03"><circle cx="10" cy="10" r="1"/><circle cx="40" cy="30" r="1"/><circle cx="70" cy="50" r="1"/><circle cx="25" cy="70" r="1"/><circle cx="85" cy="85" r="1"/><circle cx="60" cy="15" r="1"/></g></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.02em;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+            line-height: 1.1;
+        }
+
+        .tagline {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: var(--cream);
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 0.05em;
+            opacity: 0.9;
+        }
+
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 2rem auto;
+        }
+
+        .events-grid {
+            display: grid;
+            gap: 2rem;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .event-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideUp 0.6s ease-out both;
+        }
+
+        .event-card:nth-child(2) { animation-delay: 0.1s; }
+        .event-card:nth-child(3) { animation-delay: 0.2s; }
+        .event-card:nth-child(4) { animation-delay: 0.3s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--wine-light), var(--gold), var(--sage));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .event-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .event-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .event-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1.2;
+            flex: 1;
+        }
+
+        .event-badge {
+            background: var(--sage);
+            color: var(--charcoal);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .event-details {
+            display: grid;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+            color: var(--cream);
+        }
+
+        .detail-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .event-description {
+            color: rgba(255, 248, 240, 0.85);
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .attendance {
+            font-size: 1rem;
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .attendance-count {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .rsvp-button {
+            background: linear-gradient(135deg, var(--gold), #C9A63B);
+            color: var(--charcoal);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .rsvp-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .rsvp-button:active {
+            transform: scale(0.98);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.5rem;
+            color: var(--cream);
+            opacity: 0.7;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 2px dashed rgba(212, 175, 55, 0.3);
+        }
+
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            font-size: 1.2rem;
+            color: var(--cream);
+            opacity: 0.7;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            color: rgba(255, 248, 240, 0.6);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .event-card {
+                padding: 1.5rem;
+            }
+
+            .event-header {
+                flex-direction: column;
+            }
+
+            .event-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .rsvp-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Women Wining<br>and Dining</h1>
+            <div class="divider"></div>
+            <p class="tagline">Great wine, better company</p>
+        </header>
+
+        <div id="events-container" class="events-grid">
+            <div class="loading">Loading upcoming events...</div>
+        </div>
+
+        <footer>
+            <p>✨ A space for connection, celebration, and community ✨</p>
+        </footer>
+    </div>
+
+    <script>
+        // Google Sheet ID extracted from your published URL
+        const SHEET_ID = '2PACX-1vTNDehZNvUyMXVRwMlna66nn-MkMjo4OhJLPw35ZLoO4ddm_WAXfKYK-mZVvdIDe9TA0r6h0rGNbXjV';
+        const SHEET_URL = `https://docs.google.com/spreadsheets/d/e/${SHEET_ID}/pub?output=csv`;
+
+        // Icons as SVG
+        const icons = {
+            calendar: '<svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>',
+            clock: '<svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>',
+            location: '<svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>',
+            users: '<svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>'
+        };
+
+        async function loadEvents() {
+            try {
+                const response = await fetch(SHEET_URL);
+                const csvText = await response.text();
+                
+                const lines = csvText.split('\n').filter(line => line.trim());
+                const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
+                
+                const events = [];
+                for (let i = 1; i < lines.length; i++) {
+                    const values = parseCSVLine(lines[i]);
+                    if (values.length >= headers.length) {
+                        const event = {};
+                        headers.forEach((header, index) => {
+                            event[header] = values[index] || '';
+                        });
+                        events.push(event);
+                    }
+                }
+
+                displayEvents(events);
+            } catch (error) {
+                console.error('Error loading events:', error);
+                document.getElementById('events-container').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Unable to load events</h3>
+                        <p>Please check that your Google Sheet is published to the web</p>
+                    </div>
+                `;
+            }
+        }
+
+        function parseCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current.trim().replace(/^"|"$/g, ''));
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            result.push(current.trim().replace(/^"|"$/g, ''));
+            return result;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        function displayEvents(events) {
+            const container = document.getElementById('events-container');
+            
+            if (!events || events.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No upcoming events yet</h3>
+                        <p>Check back soon for our next gathering!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = events.map(event => {
+                const currentAttendees = parseInt(event.CurrentAttendees || event['Current Attendees'] || 0);
+                const maxAttendees = parseInt(event.MaxAttendees || event['Max Attendees'] || 0);
+                const spotsLeft = maxAttendees - currentAttendees;
+                const isFull = spotsLeft <= 0;
+
+                return `
+                    <div class="event-card">
+                        <div class="event-header">
+                            <h2 class="event-title">${event.Title || 'Untitled Event'}</h2>
+                            ${!isFull ? `<div class="event-badge">${spotsLeft} spots left</div>` : '<div class="event-badge" style="background: var(--wine-rich);">Full</div>'}
+                        </div>
+                        
+                        <div class="event-details">
+                            <div class="detail-row">
+                                ${icons.calendar}
+                                <span>${formatDate(event.Date)}</span>
+                            </div>
+                            <div class="detail-row">
+                                ${icons.clock}
+                                <span>${event.Time}</span>
+                            </div>
+                            <div class="detail-row">
+                                ${icons.location}
+                                <span>${event.Location}</span>
+                            </div>
+                        </div>
+
+                        ${event.Description ? `<p class="event-description">${event.Description}</p>` : ''}
+
+                        <div class="event-footer">
+                            <div class="attendance">
+                                ${icons.users}
+                                <span><span class="attendance-count">${currentAttendees}</span> / ${maxAttendees} attending</span>
+                            </div>
+                            <button class="rsvp-button" onclick="handleRSVP('${event.EventID}')" ${isFull ? 'disabled' : ''}>
+                                ${isFull ? 'Event Full' : 'RSVP Now'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleRSVP(eventId) {
+            // For now, this opens a simple form
+            // Later we can integrate with Google Forms or a proper RSVP system
+            const email = prompt('Enter your email to RSVP:');
+            if (email) {
+                alert('Thanks for your RSVP! We\'ll send you confirmation details soon.');
+                // TODO: Integrate with Google Sheets API to add RSVP
+            }
+        }
+
+        // Load events when page loads
+        loadEvents();
+    </script>
+</body>
+</html>
